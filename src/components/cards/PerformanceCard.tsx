@@ -1,9 +1,9 @@
-import type { PerformanceItem } from "../../types/content";
-import { getYouTubeThumbnail } from "../../data/performances";
+import type { PerformanceSummary } from "../../types/content";
+import { getYouTubeThumbnail } from "../../utils/performances";
 import { InlineArrowLink } from "../ui/InlineArrowLink";
 import styles from "./PerformanceCard.module.css";
 
-export function PerformanceCard({ item }: { item: PerformanceItem }) {
+export function PerformanceCard({ item }: { item: PerformanceSummary }) {
   const fallbackThumbnail = getYouTubeThumbnail(
     item.youtubeVideoId,
     "hqdefault",

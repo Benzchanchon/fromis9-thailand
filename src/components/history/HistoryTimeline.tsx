@@ -1,8 +1,8 @@
 import type { HistoryEntry } from "../../types/history";
-import { getCurrentHistoryEntry, getHistoryTimeline } from "../../data/history";
 import styles from "./HistoryTimeline.module.css";
 
 interface HistoryTimelineProps {
+  /** Oldest first; the last entry is shown as the current chapter. */
   entries: readonly HistoryEntry[];
 }
 
@@ -28,11 +28,10 @@ function HistoryTimelineItem({ entry, isCurrent, isFirst }: { entry: HistoryEntr
 }
 
 export function HistoryTimeline({ entries }: HistoryTimelineProps) {
-  const timeline = getHistoryTimeline(entries);
-  const currentEntry = getCurrentHistoryEntry(entries);
+  const currentEntry = entries.at(-1);
   return (
     <ol className={styles.timeline} aria-label="ลำดับเหตุการณ์สำคัญของ fromis_9">
-      {timeline.map((entry, index) => <HistoryTimelineItem entry={entry} isCurrent={entry.id === currentEntry?.id} isFirst={index === 0} key={entry.id} />)}
+      {entries.map((entry, index) => <HistoryTimelineItem entry={entry} isCurrent={entry.id === currentEntry?.id} isFirst={index === 0} key={entry.id} />)}
     </ol>
   );
 }

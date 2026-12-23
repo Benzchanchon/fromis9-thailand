@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { PerformanceCard } from "../components/cards/PerformanceCard";
 import { ContentRail } from "../components/layout/ContentRail";
@@ -8,24 +9,55 @@ import { MemberNavigation } from "../components/profile/MemberNavigation";
 import { ProfileInfoGrid } from "../components/profile/ProfileInfoGrid";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { Seo } from "../components/seo/Seo";
-import {
-  getMemberBySlug,
-  getMemberProfileFacts,
-  members,
-} from "../data/members";
-import { getFeaturedPerformancesByMember } from "../data/performances";
+import { PageRequestState } from "../components/request/PageRequestState";
+import { membersPageDescription } from "../data/membersPresentation";
+import { useRequest } from "../hooks/useRequest";
+import { getCurrentMembers } from "../services/members";
+import { getFeaturedPerformancesByMember } from "../services/performances";
+import { getMemberProfileFacts } from "../utils/members";
 import styles from "./MemberProfilePage.module.css";
 
 export function MemberProfilePage() {
   const { slug } = useParams();
-  const member = getMemberBySlug(slug);
+  return slug ? (
+    <RequestedMemberProfile key={slug} slug={slug} />
+  ) : (
+    <Navigate to="/members" replace />
+  );
+}
+
+function RequestedMemberProfile({ slug }: { slug: string }) {
+  const load = useCallback(
+    (signal: AbortSignal) =>
+      Promise.all([
+        getCurrentMembers(signal),
+        // members.id and members.slug hold the same value.
+        getFeaturedPerformancesByMember(slug, signal),
+      ]),
+    [slug],
+  );
+  const request = useRequest(load);
+
+  if (request.status !== "success") {
+    return (
+      <PageRequestState
+        title="Member Profile"
+        description={membersPageDescription}
+        activeRoute="members"
+        error={request.status === "error"}
+        retry={request.retry}
+      />
+    );
+  }
+
+  const [members, featuredPerformances] = request.data;
+  const member = members.find((item) => item.slug === slug);
   if (!member) return <Navigate to="/members" replace />;
 
   const index = members.indexOf(member);
   const previous = members[(index - 1 + members.length) % members.length];
   const next = members[(index + 1) % members.length];
   const profileFacts = getMemberProfileFacts(member);
-  const featuredPerformances = getFeaturedPerformancesByMember(member.slug);
 
   return <>
     <Seo

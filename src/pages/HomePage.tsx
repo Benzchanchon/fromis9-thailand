@@ -10,20 +10,23 @@ import { PillButton } from "../components/ui/PillButton";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import {
   homeHero,
-  homeMemberOrder,
   homeSections,
-  latestRelease,
 } from "../data/home";
-import { members } from "../data/members";
-import { getNewsDetailPath, homeLatestNewsItems } from "../data/news";
+import { RequestMessage } from "../components/request/RequestMessage";
+import { useRequest } from "../hooks/useRequest";
+import { getCurrentMembers } from "../services/members";
+import { getNews } from "../services/news";
+import { getLatestRelease } from "../services/releases";
+import { getNewsDetailPath } from "../utils/news";
 import styles from "./HomePage.module.css";
 
-const homeMembers = homeMemberOrder.flatMap((slug) => {
-  const member = members.find((item) => item.slug === slug);
-  return member ? [member] : [];
-});
+const getLatestNews = (signal: AbortSignal) => getNews(signal, 3);
 
 export function HomePage() {
+  const news = useRequest(getLatestNews);
+  const members = useRequest(getCurrentMembers);
+  const release = useRequest(getLatestRelease);
+
   return (
     <>
       <Seo
@@ -90,16 +93,23 @@ export function HomePage() {
                 className={styles.homeSectionHeading}
               />
             </div>
-            <div className={styles.newsGrid}>
-              {homeLatestNewsItems.map((item) => (
-                <NewsCard
-                  item={item}
-                  href={getNewsDetailPath(item.slug)}
-                  presentation="home"
-                  key={item.slug}
-                />
-              ))}
-            </div>
+            {news.status === "success" ? (
+              <div className={styles.newsGrid}>
+                {news.data.map((item) => (
+                  <NewsCard
+                    item={item}
+                    href={getNewsDetailPath(item.slug)}
+                    presentation="home"
+                    key={item.slug}
+                  />
+                ))}
+              </div>
+            ) : (
+              <RequestMessage
+                error={news.status === "error"}
+                retry={news.retry}
+              />
+            )}
           </ContentRail>
         </section>
 
@@ -118,15 +128,22 @@ export function HomePage() {
                 className={styles.homeSectionHeading}
               />
             </div>
-            <div className={styles.membersGrid}>
-              {homeMembers.map((member) => (
-                <MemberCard
-                  member={member}
-                  mobileSecondaryText={member.koreanName}
-                  key={member.slug}
-                />
-              ))}
-            </div>
+            {members.status === "success" ? (
+              <div className={styles.membersGrid}>
+                {members.data.map((member) => (
+                  <MemberCard
+                    member={member}
+                    mobileSecondaryText={member.koreanName}
+                    key={member.slug}
+                  />
+                ))}
+              </div>
+            ) : (
+              <RequestMessage
+                error={members.status === "error"}
+                retry={members.retry}
+              />
+            )}
           </ContentRail>
         </section>
 
@@ -144,7 +161,14 @@ export function HomePage() {
                 className={styles.homeSectionHeading}
               />
             </div>
-            <LatestReleasePanel release={latestRelease} />
+            {release.status !== "success" ? (
+              <RequestMessage
+                error={release.status === "error"}
+                retry={release.retry}
+              />
+            ) : release.data ? (
+              <LatestReleasePanel release={release.data} />
+            ) : null}
           </ContentRail>
         </section>
       </main>

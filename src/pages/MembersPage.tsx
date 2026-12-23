@@ -7,14 +7,28 @@ import { RainbowVitaminStrip } from "../components/layout/RainbowVitaminStrip";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { Seo } from "../components/seo/Seo";
 import { homeHero } from "../data/home";
-import { members } from "../data/members";
-import { formerMembers, formerMembersSection } from "../data/formerMembers";
+import { formerMembersSection, membersPageDescription } from "../data/membersPresentation";
+import { PageRequestState } from "../components/request/PageRequestState";
+import { useRequest } from "../hooks/useRequest";
+import { getMembersByStatus } from "../services/members";
 import styles from "./MembersPage.module.css";
 
-const membersPageDescription =
-  "ทำความรู้จักสมาชิกทั้ง 5 คนของ fromis_9 พร้อมประวัติและข้อมูลต่างๆ";
-
 export function MembersPage() {
+  const request = useRequest(getMembersByStatus);
+  if (request.status !== "success") {
+    return (
+      <PageRequestState
+        title="Members"
+        description={membersPageDescription}
+        activeRoute="members"
+        error={request.status === "error"}
+        retry={request.retry}
+      />
+    );
+  }
+
+  const { current: members, former: formerMembers } = request.data;
+
   return (
     <>
       <Seo

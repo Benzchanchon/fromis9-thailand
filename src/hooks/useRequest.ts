@@ -6,7 +6,7 @@ type RequestState<T> =
   | { status: "success"; data: T };
 
 // Callers supply a stable function; cleanup cancels stale navigation/retry requests.
-export function useNewsRequest<T>(load: (signal: AbortSignal) => Promise<T>) {
+export function useRequest<T>(load: (signal: AbortSignal) => Promise<T>) {
   const [state, setState] = useState<RequestState<T>>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -18,7 +18,7 @@ export function useNewsRequest<T>(load: (signal: AbortSignal) => Promise<T>) {
       },
       (error: unknown) => {
         if (!controller.signal.aborted) {
-          setState({ status: "error", error: error instanceof Error ? error : new Error("News request failed") });
+          setState({ status: "error", error: error instanceof Error ? error : new Error("Request failed") });
         }
       },
     );

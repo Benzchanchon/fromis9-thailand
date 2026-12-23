@@ -1,8 +1,9 @@
 import { Navigate, useParams } from "react-router-dom";
 import { useCallback } from "react";
-import { useNewsRequest } from "../hooks/useNewsRequest";
-import { getNewsDetail } from "../services/newsApi";
-import { NewsRequestState } from "../components/editorial/NewsRequestState";
+import { useRequest } from "../hooks/useRequest";
+import { getNewsDetail } from "../services/news";
+import { PageRequestState } from "../components/request/PageRequestState";
+import { newsPageContent } from "../data/newsPresentation";
 import { NewsCard } from "../components/cards/NewsCard";
 import { ArticleBody } from "../components/editorial/ArticleBody";
 import { ArticleHeader } from "../components/editorial/ArticleHeader";
@@ -34,10 +35,18 @@ function RequestedNewsDetail({ slug }: { slug: string }) {
     (signal: AbortSignal) => getNewsDetail(slug, signal),
     [slug],
   );
-  const request = useNewsRequest(load);
+  const request = useRequest(load);
 
   if (request.status !== "success") {
-    return <NewsRequestState error={request.status === "error"} retry={request.retry} />;
+    return (
+      <PageRequestState
+        title={newsPageContent.title}
+        description={newsPageContent.subtitle}
+        activeRoute="news"
+        error={request.status === "error"}
+        retry={request.retry}
+      />
+    );
   }
 
   const { article, items } = request.data;

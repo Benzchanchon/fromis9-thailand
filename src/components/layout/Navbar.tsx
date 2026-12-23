@@ -18,7 +18,7 @@ const navItems = [
   { id: "history", label: "History", href: "/history", enabled: true },
 ] as const;
 
-type ActiveRoute = "home" | "members" | "performances" | "news" | "history";
+export type ActiveRoute = "home" | "members" | "performances" | "news" | "history";
 
 interface NavbarProps {
   activeRoute?: ActiveRoute;

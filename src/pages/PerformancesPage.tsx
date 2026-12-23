@@ -10,20 +10,43 @@ import { Navbar } from "../components/layout/Navbar";
 import { RainbowVitaminStrip } from "../components/layout/RainbowVitaminStrip";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { Seo } from "../components/seo/Seo";
+import { PageRequestState } from "../components/request/PageRequestState";
 import {
-  featuredPerformance,
   loadMoreLabel,
   performanceFilters,
-  performanceItems,
   performancesPageContent,
-  sortPerformancesByDateDesc,
-} from "../data/performances";
+} from "../data/performancesPresentation";
+import { useRequest } from "../hooks/useRequest";
+import { getPerformances } from "../services/performances";
+import type { PerformanceSummary } from "../types/content";
+import { getFeaturedPerformance } from "../utils/performances";
 import styles from "./PerformancesPage.module.css";
 
 const initialVisiblePerformanceCount = 6;
 const loadMorePerformanceBatchSize = 6;
 
 export function PerformancesPage() {
+  const request = useRequest(getPerformances);
+  if (request.status !== "success") {
+    return (
+      <PageRequestState
+        title={performancesPageContent.title}
+        description={performancesPageContent.subtitle}
+        activeRoute="performances"
+        error={request.status === "error"}
+        retry={request.retry}
+      />
+    );
+  }
+  return <LoadedPerformancesPage performanceItems={request.data} />;
+}
+
+function LoadedPerformancesPage({
+  performanceItems,
+}: {
+  performanceItems: readonly PerformanceSummary[];
+}) {
+  const featuredPerformance = getFeaturedPerformance(performanceItems);
   const [activeFilter, setActiveFilter] = useState("all");
   const [visibleCount, setVisibleCount] = useState(
     initialVisiblePerformanceCount,
@@ -34,8 +57,7 @@ export function PerformancesPage() {
       : performanceItems.filter(
           (performance) => performance.category === activeFilter,
         );
-  const sortedPerformances = sortPerformancesByDateDesc(filteredPerformances);
-  const visiblePerformances = sortedPerformances.slice(0, visibleCount);
+  const visiblePerformances = filteredPerformances.slice(0, visibleCount);
   const hasMorePerformances = visibleCount < filteredPerformances.length;
 
   return (
@@ -43,7 +65,7 @@ export function PerformancesPage() {
       <Seo
         title="Performances | fromis_9 Thailand"
         description={performancesPageContent.subtitle}
-        image={featuredPerformance.imageSrc}
+        image={featuredPerformance?.imageSrc}
       />
       <Navbar activeRoute="performances" mobileHome />
       <main>
@@ -75,7 +97,7 @@ export function PerformancesPage() {
           </ContentRail>
         </section>
 
-        {activeFilter === "all" ? (
+        {activeFilter === "all" && featuredPerformance ? (
           <section
             className={styles.featuredSection}
             aria-label="Featured performance"

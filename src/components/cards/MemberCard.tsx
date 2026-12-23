@@ -1,5 +1,4 @@
-import type { MemberSummary } from "../../types/content";
-import type { FormerMemberProfile } from "../../types/formerMember";
+import type { FormerMemberSummary, MemberSummary } from "../../types/content";
 import { InlineArrowLink } from "../ui/InlineArrowLink";
 import { PillButton } from "../ui/PillButton";
 import styles from "./MemberCard.module.css";
@@ -9,7 +8,7 @@ type MemberCardProps = {
   mobileSecondaryText?: string;
 } & (
   | { member: MemberSummary; variant?: "profile" }
-  | { member: FormerMemberProfile; variant: "former" }
+  | { member: FormerMemberSummary; variant: "former" }
 );
 
 export function MemberCard(props: MemberCardProps) {

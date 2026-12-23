@@ -16,9 +16,9 @@ import {
   newsPageContent,
 } from "../data/newsPresentation";
 import { getFeaturedNews, getNewsDetailPath, sortNewsByDateDesc } from "../utils/news";
-import { getNews } from "../services/newsApi";
-import { useNewsRequest } from "../hooks/useNewsRequest";
-import { NewsRequestState } from "../components/editorial/NewsRequestState";
+import { getNews } from "../services/news";
+import { useRequest } from "../hooks/useRequest";
+import { PageRequestState } from "../components/request/PageRequestState";
 import type { NewsItem } from "../types/content";
 import styles from "./NewsPage.module.css";
 
@@ -26,9 +26,17 @@ const initialVisibleNewsCount = 6;
 const loadMoreNewsBatchSize = 6;
 
 export function NewsPage() {
-  const request = useNewsRequest(getNews);
+  const request = useRequest(getNews);
   if (request.status !== "success") {
-    return <NewsRequestState error={request.status === "error"} retry={request.retry} />;
+    return (
+      <PageRequestState
+        title={newsPageContent.title}
+        description={newsPageContent.subtitle}
+        activeRoute="news"
+        error={request.status === "error"}
+        retry={request.retry}
+      />
+    );
   }
   return <LoadedNewsPage newsItems={request.data} />;
 }

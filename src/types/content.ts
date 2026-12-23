@@ -28,6 +28,11 @@ export interface MemberSummary {
   imageAlt: string;
 }
 
+export interface FormerMemberSummary extends MemberSummary {
+  biographyTh: string;
+  imagePosition?: string;
+}
+
 export interface ProfileFact {
   label: string;
   value: string;
@@ -41,7 +46,7 @@ export type PerformanceCategory =
   | "Behind the Scenes"
   | "Other";
 
-export interface PerformanceItem {
+export interface PerformanceSummary {
   id: string;
   title: string;
   date: string;
@@ -50,8 +55,11 @@ export interface PerformanceItem {
   youtubeVideoId: string;
   thumbnailAlt: string;
   featured: boolean;
-  members: readonly string[];
   summary: string;
+}
+
+export interface PerformanceItem extends PerformanceSummary {
+  members: readonly string[];
   description: string;
   tags: readonly string[];
 }
