@@ -37,7 +37,7 @@ function toNewsItem(row: NewsRow): NewsItem {
   };
 }
 
-/** Published news, newest first. RLS hides everything that is not published. */
+/** Published news, newest first (RLS also hides unpublished rows from visitors). */
 export async function getNews(
   signal: AbortSignal,
   limit?: number,
@@ -45,6 +45,7 @@ export async function getNews(
   let query = getSupabase()
     .from("news")
     .select(newsColumns)
+    .eq("status", "published")
     .order("news_date", { ascending: false })
     .order("id", { ascending: false });
   if (limit !== undefined) query = query.limit(limit);

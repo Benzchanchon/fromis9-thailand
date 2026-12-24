@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { HomePage } from "../pages/HomePage";
 import { HistoryPage } from "../pages/HistoryPage";
@@ -6,6 +7,11 @@ import { MemberProfilePage } from "../pages/MemberProfilePage";
 import { NewsDetailPage } from "../pages/NewsDetailPage";
 import { NewsPage } from "../pages/NewsPage";
 import { PerformancesPage } from "../pages/PerformancesPage";
+
+// Loaded only when someone opens /admin, so visitors never download it.
+const AdminApp = lazy(() =>
+  import("../admin/AdminApp").then((module) => ({ default: module.AdminApp })),
+);
 
 export function App() {
   return (
@@ -17,6 +23,14 @@ export function App() {
       <Route path="/performances" element={<PerformancesPage />} />
       <Route path="/news" element={<NewsPage />} />
       <Route path="/news/:slug" element={<NewsDetailPage />} />
+      <Route
+        path="/admin/*"
+        element={
+          <Suspense fallback={null}>
+            <AdminApp />
+          </Suspense>
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
