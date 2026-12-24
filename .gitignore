@@ -1,10 +1,26 @@
+# dependencies
 node_modules/
-.pnpm-store/
+
+# build output
 dist/
-.vite/
-*.local
+dist-ssr/
+
+# env (เก็บ .env.example ไว้ใน repo)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# logs
 *.log
-*.tsbuildinfo
-backend/.venv/
-__pycache__/
-*.pyc
+npm-debug.log*
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.local
