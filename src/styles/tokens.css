@@ -1,38 +1,68 @@
 :root {
   color-scheme: light;
 
-  --color-brand: #ff5e85;
-  --color-ink: #111113;
-  --color-footer: #111218;
-  --color-text-secondary: #4e4f59;
-  --color-text-muted: #797b89;
+  /* Glow ME palette */
+  --glow-yellow: #ffd21f;
+  --glow-orange: #ff8a00;
+  --glow-red: #ee3b2b;
+  --glow-pink: #ff7eb6;
+  --glow-blue: #2f6bff;
+  --glow-green: #6cd33b;
+  --glow-rainbow: linear-gradient(
+    90deg,
+    var(--glow-yellow) 0 16.66%,
+    var(--glow-orange) 16.66% 33.33%,
+    var(--glow-red) 33.33% 50%,
+    var(--glow-pink) 50% 66.66%,
+    var(--glow-blue) 66.66% 83.33%,
+    var(--glow-green) 83.33% 100%
+  );
+  --glow-rainbow-soft: linear-gradient(
+    90deg,
+    var(--glow-yellow),
+    var(--glow-orange),
+    var(--glow-red),
+    var(--glow-pink),
+    var(--glow-blue)
+  );
+
+  --color-brand: #2f6bff;
+  --color-brand-strong: #1e4fd0;
+  --color-ink: #0e0e10;
+  --color-footer: #0e0e10;
+  --color-page: #f2f3f5;
+  --color-hero: #edeff2;
+  --color-text-secondary: #33343a;
+  --color-text-muted: #5a5c64;
   --color-text-muted-alt: #8d8e9a;
-  --color-border: #e9eaf0;
+  --color-border: #e1e3e8;
   --color-border-alt: #e4e5ec;
   --color-white: #ffffff;
-  --color-surface-soft: #fafafc;
+  --color-surface-soft: #f2f3f5;
   --color-pale-yellow: #ffffe5;
-  --color-cyan: #29bde3;
+  --color-cyan: #2f6bff;
   --color-green-action: #5eff79;
   --color-red-action: #ff0707;
-  --color-orange: #ff9a52;
+  --color-orange: #ff8a00;
   --color-placeholder: #eef0f5;
   --color-placeholder-dark: #2f3139;
 
-  --font-family: "Outfit", system-ui, -apple-system, BlinkMacSystemFont,
+  --font-family: "Kanit", "Outfit", system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
+  --font-display: "Kanit", "Outfit", system-ui, sans-serif;
 
   --content-max: 1280px;
   --page-gutter: clamp(24px, 5.5556vw, 80px);
   --navbar-height: 80px;
 
-  --radius-small: 12px;
-  --radius-card: 16px;
+  --radius-small: 8px;
+  --radius-card: 10px;
+  --radius-chip: 6px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 10px 30px rgba(17, 17, 19, 0.06);
-  --shadow-card-hover: 0 16px 38px rgba(17, 17, 19, 0.1);
-  --shadow-control-hover: 0 10px 22px rgba(255, 94, 133, 0.22);
+  --shadow-card: 0 2px 10px rgba(14, 14, 16, 0.05);
+  --shadow-card-hover: 0 10px 28px rgba(14, 14, 16, 0.1);
+  --shadow-control-hover: 0 8px 20px rgba(14, 14, 16, 0.16);
 
   --transition-fast: 160ms ease;
   --transition-interactive: 200ms ease;

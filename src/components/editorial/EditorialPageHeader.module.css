@@ -1,62 +1,79 @@
 .header {
-  position: relative;
   display: flex;
-  width: min(720px, 100%);
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: left;
+}
+
+.copy {
+  display: flex;
+  max-width: 720px;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  gap: 14px;
 }
 
-.eyebrowRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.rule {
-  width: 32px;
-  height: 2px;
-  background: var(--color-brand);
+.eyebrowFrame {
+  display: inline-block;
+  border-radius: 8px;
+  background: var(--glow-rainbow-soft);
+  padding: 3px;
 }
 
 .eyebrow {
-  color: var(--color-brand);
+  display: block;
+  border-radius: 6px;
+  background: var(--color-white);
+  padding: 5px 14px;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
-.header h1 {
-  margin-top: 16px;
-  font-size: 56px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+.header h1,
+.header h2 {
+  font-size: clamp(48px, 5.3vw, 76px);
   line-height: 1.05;
 }
 
 .header p {
   max-width: 620px;
-  margin-top: 16px;
   color: var(--color-text-secondary);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.dots {
+  margin-bottom: 10px;
 }
 
 @media (max-width: 640px) {
-  .header { padding-top: 28px; }
-  .eyebrowRow { gap: 8px; }
-  .eyebrow { font-size: 11px; }
-  .rule { width: 20px; }
-  .header h1 { margin-top: 12px; font-size: 32px; line-height: 1.2; }
-  .header p { margin-top: 12px; font-size: 14px; line-height: 1.5; }
-  .header > span[aria-hidden="true"] {
-    top: 0;
-    width: 48px;
-    height: 36px;
-    opacity: 0.78;
-    transform: none;
+  .header {
+    gap: 16px;
   }
-  .header > span:first-child { left: 0; right: auto; }
-  .header > span:last-child { right: 0; left: auto; }
+
+  .copy {
+    gap: 10px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .header h1,
+  .header h2 {
+    font-size: 40px;
+  }
+
+  .header p {
+    font-size: 15px;
+  }
+
+  .dots {
+    margin-bottom: 0;
+  }
 }

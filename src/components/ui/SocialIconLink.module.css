@@ -2,7 +2,7 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 8px;
   background: transparent;
   text-decoration: none;
   transition:
@@ -14,29 +14,30 @@
 
 .link svg {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
 .header {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--color-border-alt);
-  color: var(--color-text-muted);
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-ink);
 }
 
 .footer {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: var(--color-text-muted-alt);
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--color-white);
 }
 
 .link:hover,
 .link:focus-visible {
-  border-color: var(--color-brand);
-  background: color-mix(in srgb, var(--color-brand) 9%, transparent);
-  color: var(--color-brand);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-white);
 }
 
 .link:hover {
@@ -50,4 +51,11 @@
 .link:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--color-brand) 45%, transparent);
   outline-offset: 2px;
+}
+
+.footer:hover,
+.footer:focus-visible {
+  border-color: var(--color-white);
+  background: var(--color-white);
+  color: var(--color-ink);
 }

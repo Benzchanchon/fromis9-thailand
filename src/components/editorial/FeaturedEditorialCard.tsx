@@ -29,6 +29,7 @@ export function FeaturedEditorialCard({ item }: FeaturedEditorialCardProps) {
           src={item.imageSrc}
           alt={item.imageAlt}
           decoding="async"
+          referrerPolicy="no-referrer"
           onError={
             item.imageFallbackSrc
               ? (event) => {

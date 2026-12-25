@@ -1,8 +1,8 @@
 .card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border: 0;
+  border-radius: var(--radius-card);
   background: var(--color-white);
   box-shadow: var(--shadow-card);
 }
@@ -28,9 +28,9 @@
   height: 56px;
   place-items: center;
   border-radius: 50%;
-  background: var(--color-pale-yellow);
-  box-shadow: 0 4px 12px rgba(17, 17, 19, 0.1);
-  color: var(--color-brand);
+  background: var(--color-white);
+  box-shadow: 0 4px 12px rgba(14, 14, 16, 0.18);
+  color: var(--glow-red);
   font-size: 18px;
   text-decoration: none;
   transform: translate(-50%, -50%);
@@ -42,15 +42,13 @@
 }
 
 .play:hover {
-  background: color-mix(in srgb, var(--color-brand) 10%, var(--color-pale-yellow));
-  box-shadow:
-    0 9px 22px rgba(17, 17, 19, 0.15),
-    0 0 18px rgba(255, 94, 133, 0.2);
+  background: var(--glow-yellow);
+  box-shadow: 0 9px 22px rgba(14, 14, 16, 0.2);
   transform: translate(-50%, -50%) scale(1.08);
 }
 
 .play:focus-visible {
-  background: color-mix(in srgb, var(--color-brand) 10%, var(--color-pale-yellow));
+  background: var(--glow-yellow);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand) 22%, transparent);
 }
 
@@ -96,7 +94,7 @@
 }
 
 @media (max-width: 640px) {
-  .card { border-radius: 12px; }
+  .card { border-radius: var(--radius-card); }
   .content { gap: 12px; padding: 16px; overflow-wrap: anywhere; }
   .content h3 { font-size: 18px; line-height: 1.45; }
   .date { font-size: 12px; }

@@ -1,4 +1,5 @@
 import type { ReleaseSummary } from "../../types/content";
+import { PageHeaderDecoration } from "../editorial/PageHeaderDecoration";
 import { PillButton } from "../ui/PillButton";
 import styles from "./LatestReleasePanel.module.css";
 
@@ -56,7 +57,7 @@ export function LatestReleasePanel({ release }: LatestReleasePanelProps) {
           <span className={styles.releaseType}>{release.releaseType}</span>
           <time dateTime={release.releaseDate}>{release.releaseDate}</time>
         </span>
-        <h3>{release.title}</h3>
+        <h3 className="glow-display">{release.title}</h3>
         <p>{release.description}</p>
         <div className={styles.actions}>
           <PillButton
@@ -81,6 +82,7 @@ export function LatestReleasePanel({ release }: LatestReleasePanelProps) {
           </PillButton>
         </div>
       </div>
+      <PageHeaderDecoration className={styles.dots} />
     </article>
   );
 }

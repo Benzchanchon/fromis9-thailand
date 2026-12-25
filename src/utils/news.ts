@@ -1,3 +1,4 @@
+import { newsCategoryLabels } from "../data/newsPresentation";
 import type { NewsItem } from "../types/content";
 
 export function sortNewsByDateDesc(items: readonly NewsItem[]) {
@@ -5,6 +6,18 @@ export function sortNewsByDateDesc(items: readonly NewsItem[]) {
     right.date.localeCompare(left.date),
   );
 }
+const thaiDateFormat = new Intl.DateTimeFormat("th-TH-u-ca-gregory", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+/** "2026-12-14" -> "14 ธ.ค. 2026". Falls back to the raw text if it isn't a date. */
+export function formatThaiDate(isoDate: string) {
+  const date = new Date(`${isoDate.slice(0, 10)}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? isoDate : thaiDateFormat.format(date);
+}
+
 export function getNewsDetailPath(slug: string) {
   return `/news/${slug}`;
 }
@@ -44,14 +57,14 @@ export function getNewsNavigation(newsItems: readonly NewsItem[], slug: string) 
 export function getFeaturedNews(items: readonly NewsItem[]) {
   const item = sortNewsByDateDesc(items.filter((news) => news.featured))[0];
   return item ? {
-    eyebrow: item.category,
-    date: item.date,
+    eyebrow: newsCategoryLabels[item.category] ?? item.category,
+    date: formatThaiDate(item.date),
     title: item.title,
     summary: item.summary,
     imageLabel: item.imageAlt,
     imageSrc: item.image,
     imageAlt: item.imageAlt,
-    actionText: "Read More",
+    actionText: "อ่านต่อ",
     actionHref: getNewsDetailPath(item.slug),
   } : undefined;
 }

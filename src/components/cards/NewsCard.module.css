@@ -1,10 +1,18 @@
 .card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-white);
   box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-interactive),
+    box-shadow var(--transition-interactive);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .image {
@@ -24,17 +32,27 @@
 }
 
 .date {
-  color: var(--color-brand);
+  display: inline-block;
+  border-radius: var(--radius-chip);
+  background: var(--glow-yellow);
+  color: var(--color-ink);
+  padding: 3px 10px;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
+
+.card:nth-child(6n + 2) .date { background: var(--glow-pink); }
+.card:nth-child(6n + 3) .date { background: #d6e2ff; }
+.card:nth-child(6n + 4) .date { background: #d9f5c9; }
+.card:nth-child(6n + 5) .date { background: #ffd9b0; }
+.card:nth-child(6n + 6) .date { background: #ffd2cd; }
 
 .content h3 {
   margin-top: 12px;
   font-size: 20px;
-  font-weight: 700;
-  line-height: 1.28;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .content p {
@@ -49,14 +67,14 @@
 }
 
 @media (max-width: 640px) {
-  .card:not(.home) { border-radius: 12px; }
+  .card:not(.home) { border-radius: var(--radius-card); }
   .card:not(.home) .content { min-height: 0; padding: 16px; overflow-wrap: anywhere; }
   .card:not(.home) .content h3 { margin-top: 8px; font-size: 18px; line-height: 1.45; }
   .card:not(.home) .content p { margin: 8px 0 12px; font-size: 14px; line-height: 1.6; }
   .card:not(.home) .content > a { min-height: 44px; margin-top: 0; }
 
   .home {
-    border-radius: 12px;
+    border-radius: var(--radius-card);
     box-shadow: 0 8px 16px rgba(24, 26, 32, 0.02);
   }
 

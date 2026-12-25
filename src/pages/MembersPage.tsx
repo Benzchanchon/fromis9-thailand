@@ -1,5 +1,5 @@
 import { MemberCard } from "../components/cards/MemberCard";
-import { PageHeaderDecoration } from "../components/editorial/PageHeaderDecoration";
+import { EditorialPageHeader } from "../components/editorial/EditorialPageHeader";
 import { ContentRail } from "../components/layout/ContentRail";
 import { Footer } from "../components/layout/Footer";
 import { Navbar } from "../components/layout/Navbar";
@@ -18,7 +18,7 @@ export function MembersPage() {
   if (request.status !== "success") {
     return (
       <PageRequestState
-        title="Members"
+        title="สมาชิก"
         description={membersPageDescription}
         activeRoute="members"
         error={request.status === "error"}
@@ -39,26 +39,23 @@ export function MembersPage() {
       <Navbar activeRoute="members" mobileHome />
       <main>
         <section className={styles.header} aria-labelledby="members-page-heading">
-          <ContentRail className={styles.headerRail}>
-            <div className={styles.headerHeading}>
-              <PageHeaderDecoration variant="members" side="left" />
-              <SectionHeading
-                title="Members"
-                subtitle={membersPageDescription}
-                align="center"
-                level={1}
-                headingId="members-page-heading"
-              />
-              <PageHeaderDecoration variant="members" side="right" />
-            </div>
+          <ContentRail>
+            <EditorialPageHeader
+              eyebrow={`MEMBERS · ${members.length} คน`}
+              title="สมาชิก"
+              subtitle={membersPageDescription}
+              headingId="members-page-heading"
+              decorationVariant="members"
+            />
           </ContentRail>
         </section>
 
         <section className={styles.membersSection} aria-labelledby="current-members-heading">
           <ContentRail>
             <SectionHeading
-              title="Current Members"
-              align="center"
+              title="สมาชิกปัจจุบัน"
+              align="left"
+              showRule
               headingId="current-members-heading"
               className={styles.sectionHeading}
             />
@@ -80,7 +77,7 @@ export function MembersPage() {
               title={formerMembersSection.title}
               eyebrow={formerMembersSection.eyebrow}
               subtitle={formerMembersSection.introduction}
-              align="center"
+              align="left"
               headingId="former-members-heading"
               className={styles.sectionHeading}
             />

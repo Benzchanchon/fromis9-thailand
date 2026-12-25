@@ -9,7 +9,7 @@
   display: flex;
   min-height: 356px;
   flex-direction: column;
-  padding-block: 24px 48px;
+  padding-block: 56px 40px;
 }
 
 .columns {
@@ -24,13 +24,15 @@
 }
 
 .wordmark {
-  font-size: 22px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 900;
   letter-spacing: -0.02em;
 }
 
 .wordmark strong {
-  color: var(--color-brand);
+  font-weight: 900;
 }
 
 .brandColumn p {
@@ -43,9 +45,10 @@
 
 .columns h2 {
   margin: 2px 0 20px;
-  color: var(--color-text-muted-alt);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .linkList {
@@ -74,7 +77,7 @@
   left: 0;
   height: 1px;
   border-radius: var(--radius-pill);
-  background: var(--color-brand);
+  background: var(--glow-yellow);
   content: "";
   opacity: 0;
   transform: scaleX(0);
@@ -85,7 +88,7 @@
 }
 
 .linkList a:is(:hover, :focus-visible) {
-  color: var(--color-brand);
+  color: var(--glow-yellow);
 }
 
 .linkList a:is(:hover, :focus-visible)::after {

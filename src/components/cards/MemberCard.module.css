@@ -55,9 +55,16 @@
 }
 
 .identity h3 {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 800;
   line-height: 1.2;
+}
+
+.nameEnd {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .identity p {
@@ -83,8 +90,8 @@
   display: inline-block;
   margin-top: 14px;
   padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--color-surface, #fafafc);
+  border-radius: var(--radius-chip);
+  background: var(--color-page);
   color: var(--color-text-secondary);
   font-size: 12px;
   font-weight: 500;
@@ -98,15 +105,61 @@
   overflow-wrap: anywhere;
 }
 
+/* Glow ME: each member gets one colour of the rainbow, in order. */
+.card {
+  --member-color: var(--glow-yellow);
+}
+
+.card:nth-child(5n + 2) { --member-color: var(--glow-orange); }
+.card:nth-child(5n + 3) { --member-color: var(--glow-blue); }
+.card:nth-child(5n + 4) { --member-color: var(--glow-red); }
+.card:nth-child(5n + 5) { --member-color: var(--glow-pink); }
+.card[data-former-member] { --member-color: #c9ccd3; }
+
+/* Home: round photos with a coloured ring. */
+.home {
+  width: min(100%, 190px);
+}
+
+.home .portraitWrap {
+  border: 6px solid var(--member-color);
+  border-radius: 50%;
+}
+
+.home .portrait {
+  aspect-ratio: 1 / 1;
+  object-position: center 20%;
+}
+
+.home .fruitPlaceholder {
+  display: none;
+}
+
+/* Members page: white card with a colour bar under the photo. */
+.members {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.members .portraitWrap {
+  border-bottom: 6px solid var(--member-color);
+  border-radius: 0;
+}
+
+.members .identity {
+  padding: 16px 20px 20px;
+}
+
 @media (max-width: 640px) {
   .home {
     width: 100%;
     max-width: 160px;
   }
 
-  .home .portraitWrap,
-  .home .portrait {
-    border-radius: 12px;
+  .home .portraitWrap {
+    border-width: 4px;
   }
 
   .home .fruitPlaceholder,
@@ -166,9 +219,8 @@
     max-width: 180px;
   }
 
-  .members .portraitWrap,
-  .members .portrait {
-    border-radius: 12px;
+  .members .portraitWrap {
+    border-bottom-width: 4px;
   }
 
   .members .fruitPlaceholder {

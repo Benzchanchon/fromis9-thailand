@@ -1,8 +1,8 @@
 export const membersPageDescription =
-  "ทำความรู้จักสมาชิกทั้ง 5 คนของ fromis_9 พร้อมประวัติและข้อมูลต่างๆ";
+  "รู้จักสมาชิก fromis_9 ทั้ง 5 คน ตำแหน่ง วันเกิด และ MBTI";
 
 export const formerMembersSection = {
   eyebrow: "PART OF OUR STORY",
-  title: "Former Members",
-  introduction: "อดีตสมาชิกที่เป็นส่วนหนึ่งของเส้นทางของ fromis_9",
+  title: "อดีตสมาชิก",
+  introduction: "สมาชิกที่เคยร่วมเดินทางกับ fromis_9 แยกไว้ด้านล่าง ไม่ปนกับสมาชิกปัจจุบัน",
 };

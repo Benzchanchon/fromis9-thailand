@@ -5,11 +5,11 @@ import { ContentRail } from "./ContentRail";
 import styles from "./Footer.module.css";
 
 const sitemap = [
-  { label: "Home", href: "/" },
-  { label: "Members", href: "/members" },
-  { label: "Performances", href: "/performances" },
-  { label: "News", href: "/news" },
-  { label: "History", href: "/history" },
+  { label: "หน้าแรก", href: "/" },
+  { label: "ข่าว", href: "/news" },
+  { label: "สมาชิก", href: "/members" },
+  { label: "ผลงาน", href: "/performances" },
+  { label: "ประวัติวง", href: "/history" },
 ];
 
 interface FooterProps {
@@ -33,7 +33,7 @@ export function Footer({ mobileHome = false }: FooterProps) {
           </div>
 
           <div>
-            <h2>SITEMAP</h2>
+            <h2>เมนู</h2>
             <ul className={styles.linkList}>
               {sitemap.map((item) => (
                 <li key={item.label}>
@@ -48,7 +48,7 @@ export function Footer({ mobileHome = false }: FooterProps) {
           </div>
 
           <div>
-            <h2>SOCIAL</h2>
+            <h2>ติดตาม fromis_9</h2>
             <div className={styles.socials}>
               {socialLinks.map((item) => (
                 <SocialIconLink

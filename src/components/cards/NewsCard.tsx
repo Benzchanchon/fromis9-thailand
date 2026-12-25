@@ -1,4 +1,6 @@
 import type { NewsItem } from "../../types/content";
+import { newsCategoryLabels } from "../../data/newsPresentation";
+import { formatThaiDate } from "../../utils/news";
 import { InlineArrowLink } from "../ui/InlineArrowLink";
 import styles from "./NewsCard.module.css";
 
@@ -25,15 +27,16 @@ export function NewsCard({
         alt={item.imageAlt}
         loading="lazy"
         decoding="async"
+        referrerPolicy="no-referrer"
       />
       <div className={styles.content}>
         <div className={styles.date}>
-          <time dateTime={item.date}>{item.date}</time>
-          <span> · {item.category}</span>
+          <span>{newsCategoryLabels[item.category] ?? item.category} · </span>
+          <time dateTime={item.date}>{formatThaiDate(item.date)}</time>
         </div>
         <h3>{item.title}</h3>
         <p>{item.summary}</p>
-        <InlineArrowLink href={href}>Read More</InlineArrowLink>
+        <InlineArrowLink href={href}>อ่านต่อ</InlineArrowLink>
       </div>
     </article>
   );

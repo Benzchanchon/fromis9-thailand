@@ -1,6 +1,6 @@
 .headerSection {
   padding-block: 80px 64px;
-  background: var(--color-white);
+  background: var(--color-page);
 }
 
 .centeredRail {
@@ -9,7 +9,7 @@
 }
 
 .heroSection {
-  background: var(--color-white);
+  background: var(--color-page);
   padding-bottom: 80px;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .bodySection {
-  background: var(--color-white);
+  background: var(--color-page);
   padding-bottom: 32px;
 }
 

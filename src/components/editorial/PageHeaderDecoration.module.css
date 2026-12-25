@@ -1,28 +1,39 @@
-.decoration {
-  position: absolute;
-  top: 50%;
-  display: block;
-  width: 72px;
-  height: 52px;
+.dots {
+  display: inline-flex;
+  gap: 8px;
   pointer-events: none;
-  transform: translateY(-50%);
 }
 
-.decoration svg {
+.dots i {
   display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  border-radius: 50%;
 }
 
+.inline {
+  position: relative;
+}
+
+/* Older pages place one row on each side of the heading: show it once, under the heading. */
 .left {
-  right: calc(100% + 40px);
+  display: none;
 }
 
 .right {
-  left: calc(100% + 40px);
+  position: relative;
+  justify-content: center;
+  margin-top: 20px;
 }
 
-.right svg {
-  transform: scaleX(-1);
+@media (max-width: 640px) {
+  .dots {
+    gap: 6px;
+  }
+
+  .dots i {
+    width: 14px;
+    height: 14px;
+  }
 }

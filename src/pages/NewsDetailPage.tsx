@@ -97,6 +97,7 @@ function RequestedNewsDetail({ slug }: { slug: string }) {
               alt={article.imageAlt}
               fetchPriority="high"
               decoding="async"
+              referrerPolicy="no-referrer"
             />
           </ContentRail>
         </section>

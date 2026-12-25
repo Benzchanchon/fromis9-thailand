@@ -1,6 +1,6 @@
 export const historyPageContent = {
-  eyebrow: "FROMIS_9 ARCHIVE",
-  title: "History",
-  introduction: "จาก Idol School สู่บทใหม่ของ fromis_9 ย้อนดูผลงานและหมุดหมายสำคัญที่เติบโตไปพร้อมกับแฟน ๆ",
+  eyebrow: "HISTORY · 2017–2026",
+  title: "ประวัติวง",
+  introduction: "จาก Idol School สู่ Glow ME ทุกช่วงสำคัญของ fromis_9 ในที่เดียว",
   timelineTitle: "เติบโตไปด้วยกัน",
 } as const;

@@ -7,12 +7,14 @@ import heroImageWebp from "../assets/images/Homepage/home-hero.webp";
 import vitaminMeArtwork from "../assets/images/Homepage/vitamin-me.jpg";
 
 export const homeHero = {
-  eyebrow: "FROMIS_9 THAILAND",
-  title: "Welcome to fromis_9 Thailand",
+  eyebrow: "FROMIS_9 THAILAND · แฟนไซต์ไทย",
+  title: "fromis_9 Thailand",
   description:
-    "ชุมชนแฟนคลับและคลังข้อมูลสำหรับแฟนชาวไทยของ fromis_9 เพื่อแบ่งปันข่าวสารล่าสุด เนื้อหาแปล และความรักที่พวกเรามีต่อ fromis_9",
-  buttonText: "Explore Members",
-  buttonLink: "/members",
+    "บ้านของแฟนไทย ข่าวแปลไทยทุกวัน รู้จักสมาชิกทั้ง 5 คน และตามทุกเวทีในที่เดียว",
+  buttonText: "อ่านข่าวล่าสุด",
+  buttonLink: "#latest-news",
+  secondaryButtonText: "ฟังเพลงล่าสุด",
+  secondaryButtonLink: "#latest-release",
   imageSrc: heroImage,
   imageAvifSrcSet: `${heroImage720Avif} 720w, ${heroImageAvif} 1018w`,
   imageWebpSrcSet: `${heroImage720Webp} 720w, ${heroImageWebp} 1018w`,
@@ -22,10 +24,12 @@ export const homeHero = {
 } as const;
 
 export const homeSections = {
-  newsTitle: "Latest News & Updates",
-  membersTitle: "Meet fromis_9",
+  newsTitle: "ข่าวล่าสุด",
+  newsLinkText: "ดูข่าวทั้งหมด",
+  membersTitle: "สมาชิก",
+  membersLinkText: "ดูโปรไฟล์ทั้งหมด",
   membersDescription: null,
-  releaseTitle: "Latest Release",
+  releaseTitle: "LATEST RELEASE",
 } as const;
 
 export const homeMemberOrder = [

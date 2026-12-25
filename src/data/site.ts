@@ -53,5 +53,5 @@ interface FooterContent {
 export const footerContent: FooterContent = {
   description: null,
   copyright: "© 2026 fromis_9 Thailand",
-  disclaimer: "Unofficial fan-made website for fromis_9.",
+  disclaimer: "เว็บแฟนไทย ไม่เป็นทางการ · ทำด้วยใจโดย flover ชาวไทย",
 };

@@ -9,27 +9,36 @@ interface EditorialPageHeaderProps {
   title: string;
   subtitle: string;
   headingId: string;
-  decorationVariant: PageHeaderDecorationVariant;
+  decorationVariant?: PageHeaderDecorationVariant;
+  headingLevel?: 1 | 2;
 }
 
+/** Glow ME page heading: rainbow-edged label, big italic title, five dots. */
 export function EditorialPageHeader({
   eyebrow,
   title,
   subtitle,
   headingId,
   decorationVariant,
+  headingLevel = 1,
 }: EditorialPageHeaderProps) {
+  const Heading = headingLevel === 1 ? "h1" : "h2";
+
   return (
     <div className={styles.header}>
-      <PageHeaderDecoration variant={decorationVariant} side="left" />
-      <div className={styles.eyebrowRow}>
-        <span className={styles.rule} aria-hidden="true" />
-        <span className={styles.eyebrow}>{eyebrow}</span>
-        <span className={styles.rule} aria-hidden="true" />
+      <div className={styles.copy}>
+        <span className={styles.eyebrowFrame}>
+          <span className={styles.eyebrow}>{eyebrow}</span>
+        </span>
+        <Heading id={headingId} className="glow-display">
+          {title}
+        </Heading>
+        <p>{subtitle}</p>
       </div>
-      <h1 id={headingId}>{title}</h1>
-      <p>{subtitle}</p>
-      <PageHeaderDecoration variant={decorationVariant} side="right" />
+      <PageHeaderDecoration
+        variant={decorationVariant}
+        className={styles.dots}
+      />
     </div>
   );
 }

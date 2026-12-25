@@ -1,9 +1,17 @@
 .pageHeader {
-  display: grid;
-  min-height: 311px;
-  place-items: center;
-  background: var(--color-white);
-  padding-block: 64px;
+  position: relative;
+  background: var(--color-hero);
+  padding-block: 56px 54px;
+}
+
+.pageHeader::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: var(--glow-rainbow);
+  content: "";
 }
 
 .centeredRail {
@@ -15,8 +23,8 @@
   display: grid;
   min-height: 86px;
   place-items: center;
-  border-block: 1px solid var(--color-border);
-  background: var(--color-white);
+  background: var(--color-page);
+  padding-top: 12px;
 }
 
 .featuredSection {
@@ -53,7 +61,7 @@
 }
 
 @media (max-width: 640px) {
-  .pageHeader { min-height: 0; padding-block: 40px; }
+  .pageHeader { padding-block: 36px 40px; }
   .filterSection { min-height: 0; padding-block: 16px; }
   .featuredSection { min-height: 0; padding-block: 24px; }
   .archiveHeading { min-height: 0; padding-block: 32px; }
